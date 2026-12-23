@@ -19,10 +19,11 @@ async def main():
             try:
                 await page.click("text=Random")
                 await asyncio.sleep(2)
+                page_url = await page.url()
 
                 balance_text = await page.inner_text("span.balance")
                 if "0.00000000" not in balance_text and "0" not in balance_text:
-                    await send_telegram_message(f"Balance Found! {balance_text}")
+                    await send_telegram_message(f"Balance Found! {balance_text}\nLink: {page_url}")
                 else:
                     print(f"Attempt {i+1}: Zero balance")
             except Exception as e:
