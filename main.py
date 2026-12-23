@@ -12,7 +12,7 @@ async def send_telegram_message(message):
 async def main():
     async with async_playwright() as p:
         browser = await p.chromium.launch(headless=True)
-        page = await browser.new_page()
+        page = await (await browser.new_context(user_agent="Mozilla/5.0")).new_page()
         await page.goto("https://privatekeys.pw/keys/bitcoin")
 
         for i in range(100):
